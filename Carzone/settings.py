@@ -144,4 +144,4 @@ EMAIL_HOST = 'smtp.gmail.com'   # for Gmail
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
 EMAIL_HOST_USER = 'rishitha070405@gmail.com'   # replace with your Gmail
-EMAIL_HOST_PASSWORD = 'kzbx optw dhqa ucix'  # use App Password, not your real password
+EMAIL_HOST_PASSWORD = 'Apppassword'  # use App Password, not your real password
