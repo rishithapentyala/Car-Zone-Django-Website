@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'cars.apps.CarsConfig'
 ]
 
 MIDDLEWARE = [
@@ -52,7 +53,7 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-ROOT_URLCONF = 'Bejeweled.urls'
+ROOT_URLCONF = 'Carzone.urls'
 
 TEMPLATES = [
     {
@@ -69,7 +70,7 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = 'Bejeweled.wsgi.application'
+WSGI_APPLICATION = 'Carzone.wsgi.application'
 
 
 # Database
@@ -77,8 +78,11 @@ WSGI_APPLICATION = 'Bejeweled.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'Carzone_db',
+        'USER':'postgres',
+        'PASSWORD':'0704',
+        'HOST':'localhost',
     }
 }
 
@@ -123,10 +127,21 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+STATIC_URL = '/static/'
 
-STATIC_URL='/static/'
-
-STATICFILES_DIRS=[
-    os.path.join(BASE_DIR,'Bejeweled','static'),
+STATICFILES_DIRS = [
+    os.path.join(BASE_DIR, 'carzone', 'static'),  # development static folder
 ]
-STATIC_ROOT=os.path.join(BASE_DIR,'staticfiles')
+
+STATIC_ROOT = os.path.join(BASE_DIR, 'carzone', 'staticfiles')  # output for collectstatic
+
+MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+MEDIA_URL='/media/'
+
+# Email settings
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'   # for Gmail
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+EMAIL_HOST_USER = 'rishitha070405@gmail.com'   # replace with your Gmail
+EMAIL_HOST_PASSWORD = 'kzbx optw dhqa ucix'  # use App Password, not your real password

@@ -1,0 +1,153 @@
+{%extends 'base.html'%}
+{%block content %}
+<!-- Sub banner start -->
+<div class="sub-banner overview-bgi">
+    <div class="container breadcrumb-area">
+        <div class="breadcrumb-areas">
+            <h1>Our Car Inventory</h1>
+            <ul class="breadcrumbs">
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li class="active">Cars</li>
+            </ul>
+        </div>
+    </div>
+</div>
+<!-- Sub Banner end -->
+ <!-- Featured car start -->
+  <div class="row">
+  {% for car in cars %}
+  <div class="col-lg-6 col-md-6">
+    <div class="car-box-3">
+      <div class="car-thumbnail">
+        <a href="{% url 'car_details' car.id %}" class="car-img">
+          <div class="tag">{% if car.condition %}{{ car.condition|title }}{% else %}For Sale{% endif %}</div>
+          <div class="price-box">
+            <span>${{ car.price }}</span>
+          </div>
+          <img class="d-block w-100" src="{{ car.photo.url }}" alt="{{ car.title }}">
+        </a>
+      </div>
+      <div class="detail">
+        <h1 class="title">
+          <a href="{% url 'car_details' car.id %}">{{ car.title }}</a>
+        </h1>
+        <div class="location">
+          <a href="{% url 'car_details' car.id %}">
+            <i class="flaticon-pin"></i>{{ car.country }}
+          </a>
+        </div>
+        <ul class="facilities-list clearfix">
+          <li>{{ car.fuel_type }}</li>
+          <li>{{ car.mileage }} km</li>
+          <li>{{ car.transmission|title }}</li>
+          <li>{{ car.category|title }}</li>
+          <li>{{ car.color|title }}</li>
+          <li>{{ car.year }}</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p>No cars found matching your criteria.</p>
+  {% endfor %}
+</div>
+ <!-- Featured car start -->
+                <!-- Page navigation start -->
+                <div class="pagination-box p-box-2 text-center">
+                    <nav aria-label="Page navigation example">
+                        <ul class="pagination">
+                            <li class="page-item">
+                                <a class="page-link" href="#"><i class="fa fa-angle-left"></i></a>
+                            </li>
+                            <li class="page-item"><a class="page-link active" href="#">1</a></li>
+                            <li class="page-item"><a class="page-link" href="#">2</a></li>
+                            <li class="page-item"><a class="page-link" href="#">3</a></li>
+                            <li class="page-item">
+                                <a class="page-link" href="#"><i class="fa fa-angle-right"></i></a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-12">
+                <div class="sidebar-right">
+                    <!-- Advanced search start -->
+                    <div class="widget advanced-search2">
+                        <h3 class="sidebar-title">Search your desire car</h3>
+                        <form method="GET">
+                            <div class="form-group">
+                                <select class="selectpicker search-fields" name="condition">
+                                <option value="">Any Condition</option>
+                                {% for key, value in condition_choices.items %}
+                                    <option value="{{ key }}" {% if request.GET.condition == key %}selected{% endif %}>{{ value }}</option>
+                                {% endfor %}
+                                </select>
+                            </div>
+
+                            <!-- Location -->
+<div class="form-group">
+    <select class="selectpicker search-fields" name="location">
+        <option value="">Any Location</option>
+        {% for country in countries %}
+            <option value="{{ country }}" {% if request.GET.location == country %}selected{% endif %}>{{ country }}</option>
+        {% endfor %}
+    </select>
+</div>
+                            <!-- Year -->
+<div class="form-group">
+    <select class="selectpicker search-fields" name="year">
+        <option value="">Any Year</option>
+        {% for y in years %}
+            <option value="{{ y }}" {% if request.GET.year == y|stringformat:"s" %}selected{% endif %}>{{ y }}</option>
+        {% endfor %}
+    </select>
+</div>
+                            <!-- Category -->
+<div class="form-group">
+    <select class="selectpicker search-fields" name="category">
+        <option value="">Any Category</option>
+        {% for key, value in category_choices.items %}
+            <option value="{{ key }}" {% if request.GET.category == key %}selected{% endif %}>{{ value }}</option>
+        {% endfor %}
+    </select>
+</div>
+                            <!-- Transmission -->
+<div class="form-group">
+    <select class="selectpicker search-fields" name="transmission">
+        <option value="">Any Transmission</option>
+        {% for key, value in transmission_choices.items %}
+            <option value="{{ key }}" {% if request.GET.transmission == key %}selected{% endif %}>{{ value }}</option>
+        {% endfor %}
+    </select>
+</div>
+                            <div class="range-slider clearfix">
+                                <label>Price</label>
+                                <div data-min="0" data-max="150000"  data-min-name="min_price" data-max-name="max_price" data-unit="USD" class="range-slider-ui ui-slider" aria-disabled="false"></div>
+                                <div class="clearfix"></div>
+                            </div>
+                            <div class="form-group mb-0">
+                                <button class="search-button btn">Search</button>
+                            </div>
+                        </form>
+                    </div>
+                   
+                    <!-- Question start -->
+                    <div class="widget question widget-3">
+                        <h5 class="sidebar-title">Follow us</h5>
+                        <div class="social-list clearfix">
+                            <ul>
+                                <li><a href="#" class="facebook-bg"><i class="fa fa-facebook"></i></a></li>
+                                <li><a href="#" class="twitter-bg"><i class="fa fa-twitter"></i></a></li>
+                                <li><a href="#" class="google-bg"><i class="fa fa-google-plus"></i></a></li>
+                                <li><a href="#" class="rss-bg"><i class="fa fa-rss"></i></a></li>
+                                <li><a href="#" class="linkedin-bg"><i class="fa fa-linkedin"></i></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Featured car end -->
+{% endblock %}
